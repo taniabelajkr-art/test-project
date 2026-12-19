@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiskers Academy brand test</title>
+<meta name="claude:search" content="A multiple-choice brand questionnaire for a cat-themed card game. The person picks answers about goals, audience, brand pillars, content formulas and how to judge videos, can write their own answer under every question, then sends or copies the results. Burgundy and ginger look with a drawn cat in a graduation cap and blazer. Includes a team guide view explaining each question, like a brand discovery survey or onboarding form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170d12);
+--ink:light-dark(#2a1520,#f5e9ee);
+--soft:light-dark(#6b5560,#bba6b0);
+--band:light-dark(#6d1f3f,#4a1229);
+--bink:#fff4f7;
+--bsoft:#f1cfdc;
+--acc:#f28c28;
+--pick:light-dark(#6d1f3f,#f6a04d);
+--panel:light-dark(#f9edf2,#24141c);
+--line:light-dark(#e5cfd9,#43293a);
+--sel:light-dark(#fde6d2,#3b2418);
+--warn:light-dark(#b4380c,#ffa560);
+--seg3:light-dark(#b0476f,#c25a82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.qt{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 8px;color:var(--pick)}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--band);color:var(--bink)}
+.dark h2{color:var(--bink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,4vw,48px);align-items:center}
+.hero svg{width:clamp(120px,24vw,250px);height:auto;display:block}
+.lede{max-width:62ch;font-size:17px;margin:0 0 12px}
+.meta{color:var(--bsoft);margin:0;font-size:15px}
+.prog{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;max-width:520px;margin-top:18px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+nav{background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-weight:700;text-decoration:none}
+nav a:hover{background:var(--panel)}
+nav .pt{margin-left:auto;flex:none;color:var(--soft);font-size:14px;padding-left:12px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.intro{color:var(--soft);max-width:70ch;margin:0 0 22px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+fieldset.q,.gq{border:0;margin:0;padding:20px;background:var(--panel);border-radius:18px}
+legend{float:left;width:100%;padding:0;margin:0}
+.q .hint{clear:both;padding-top:8px}
+.n{display:block;font-size:14px;color:var(--soft);font-weight:700}
+.qt{display:block;font-size:20px;line-height:1.25;margin-top:2px}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 10px}
+.hint.warn{color:var(--warn);font-weight:800}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:11px 14px;background:var(--bg);border:2px solid var(--line);border-radius:12px;cursor:pointer;line-height:1.35}
+.opt:hover{border-color:var(--soft)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.mk{flex:none;width:20px;height:20px;margin-top:1px;border:2px solid var(--soft);border-radius:50%;display:grid;place-items:center}
+input[type=checkbox]+.mk{border-radius:6px}
+.opt:has(input:checked){border-color:var(--pick);background:var(--sel)}
+input:checked+.mk{background:var(--pick);border-color:var(--pick)}
+input[type=radio]:checked+.mk::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+input[type=checkbox]:checked+.mk::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+input:focus-visible+.mk{outline:3px solid var(--acc);outline-offset:2px}
+.own{display:block;font-weight:800;font-size:14px;margin:16px 0 6px;color:var(--pick)}
+textarea{display:block;width:100%;font:16px/1.45 Nunito,system-ui,sans-serif;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;min-height:50px}
+textarea:focus{outline:3px solid var(--acc);outline-offset:1px;border-style:solid}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+button,.btn{font:800 17px Nunito,system-ui,sans-serif;min-height:48px;padding:12px 26px;border-radius:99px;border:2px solid var(--acc);background:var(--acc);color:#2a1520;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost,.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,.btn:focus-visible,nav a:focus-visible,footer a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dark button:focus-visible,.dark .btn:focus-visible{outline-color:#fff}
+#sstat,#gstat{min-height:1.5em;margin:6px 0 0;font-weight:700}
+#cbox{margin-top:12px;min-height:180px;color:var(--ink)}
+.plan .track{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.plan .track i{display:block;height:100%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.step{background:var(--panel);border-radius:18px;padding:20px}
+.step h3{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.step h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.step .d{color:var(--soft);font-weight:800;font-size:14px;margin:0 0 6px}
+.step p{margin:0}
+.note{margin:18px 0 0;color:var(--soft)}
+.gq h3{font-size:20px;line-height:1.25;margin:0 0 12px}
+.ans{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.ans b{display:block;font-size:14px;color:var(--pick)}
+.chip{display:inline-block;padding:4px 12px;margin:6px 6px 0 0;border-radius:99px;background:var(--sel);font-weight:700;line-height:1.35}
+.ans q{display:block;margin-top:8px;font-style:italic}
+.none{color:var(--soft);margin:0}
+dl{margin:0}
+dt{font-weight:800;font-size:14px;color:var(--pick)}
+dd{margin:0 0 10px}
+footer{color:var(--soft);font-size:15px;padding-block:28px!important;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{font-weight:700}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;width:130px}nav .pt{display:none}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="hc"><ellipse cx="100" cy="114" rx="62" ry="52"/></clipPath>
+    <symbol id="cat" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="192" rx="66" ry="7" fill="#000" opacity=".22"/>
+      <path d="M40 196 Q46 166 100 160 Q154 166 160 196 Z" fill="#3a0f22"/>
+      <path d="M100 160 Q132 164 146 176 L160 196 H122 Z" fill="#2a0918"/>
+      <path d="M84 160 L100 190 L116 160 Z" fill="#fff6f0"/>
+      <path d="M96 168 L104 168 L106 190 L100 196 L94 190 Z" fill="#f28c28"/>
+      <path d="M46 98 L56 36 Q76 52 94 70 Z" fill="#f28c28"/>
+      <path d="M56 84 L61 50 Q71 60 82 72 Z" fill="#f4a3b8"/>
+      <path d="M154 98 L144 36 Q124 52 106 70 Z" fill="#e2791a"/>
+      <path d="M144 84 L139 50 Q129 60 118 72 Z" fill="#e88aa2"/>
+      <ellipse cx="100" cy="114" rx="62" ry="52" fill="#f28c28"/>
+      <g clip-path="url(#hc)">
+        <ellipse cx="134" cy="136" rx="58" ry="52" fill="#d8701a" opacity=".55"/>
+        <path d="M44 104 Q52 70 92 63" stroke="#ffc58a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M92 66 Q96 80 92 90 M100 64 V90 M108 66 Q104 80 108 90" stroke="#c9621a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="87" cy="134" rx="16" ry="12" fill="#fff1e3"/>
+      <ellipse cx="113" cy="134" rx="16" ry="12" fill="#fbe4cf"/>
+      <path d="M93 122 H107 L100 130 Z" fill="#e86a86"/>
+      <ellipse cx="77" cy="108" rx="7" ry="9" fill="#2a1520"/>
+      <ellipse cx="123" cy="108" rx="7" ry="9" fill="#2a1520"/>
+      <circle cx="79" cy="105" r="2.4" fill="#fff"/>
+      <circle cx="125" cy="105" r="2.4" fill="#fff"/>
+      <path d="M72 134 L34 128 M72 140 L36 146 M128 134 L166 128 M128 140 L164 146" stroke="#2a1520" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M70 60 V72 Q100 84 130 72 V60 Q100 72 70 60 Z" fill="#2b1420"/>
+      <path d="M100 28 L158 48 L100 68 L42 48 Z" fill="#1d0d14"/>
+      <path d="M100 28 L158 48 L100 52 Z" fill="#33202a"/>
+      <path d="M100 48 L150 54 V82" stroke="#ffc845" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M145 80 H155 L157 96 H143 Z" fill="#ffc845"/>
+      <circle cx="100" cy="48" r="4" fill="#ffc845"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="test">
+  <header class="band dark">
+    <div class="wrap hero">
+      <div>
+        <h1>Whiskers Academy brand test</h1>
+        <p class="lede">Hi Big Sis! This test helps us plan how Whiskers Academy, you and the cats show up online. Pick the answers that fit best. If none fits, or you want to add something, write it in the <b>BIG SIS own answer</b> box.</p>
+        <p class="meta">24 questions · about 15 minutes · your draft stays on this device until you send it</p>
+        <div class="prog" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="pwrap"><i id="pbar"></i></div>
+      </div>
+      <svg viewBox="0 0 200 200" role="img" aria-label="A ginger cat in a graduation cap and blazer"><use href="#cat"/></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Parts of the test">
+    <div class="wrap">
+      <a href="#goal">Our goal</a>
+      <a href="#audience">Our audience</a>
+      <a href="#pillars">Brand pillars</a>
+      <a href="#formulas">Content formulas</a>
+      <a href="#judging">Judging what works</a>
+      <a href="#send">Send</a>
+      <span class="pt" id="ptext">0 of 24 answered</span>
+    </div>
+  </nav>
+
+  <form id="qs" onsubmit="return false"></form>
+
+  <section class="band dark" id="send">
+    <div class="wrap">
+      <h2>Ready to send?</h2>
+      <p id="scount">You answered 0 of 24 questions.</p>
+      <div class="row">
+        <button type="button" id="sendbtn">Send my answers</button>
+        <button type="button" class="ghost" id="copybtn">Copy answers</button>
+      </div>
+      <p id="sstat" aria-live="polite"></p>
+      <textarea id="cbox" readonly hidden aria-label="Your answers as text"></textarea>
+    </div>
+  </section>
+
+  <footer class="band">
+    <div class="wrap"><span>Whiskers Academy brand test</span><a href="#guide">Team guide</a></div>
+  </footer>
+</div>
+
+<div id="guide" hidden>
+  <header class="band dark">
+    <div class="wrap hero">
+      <div>
+        <h1>Team guide</h1>
+        <p class="lede">What each question means, what Big Sis picked, and what to do with her answer. The test follows Callaway’s 90-day personal brand blueprint: three positioning questions, then a content testing plan.</p>
+        <p id="gstat" aria-live="polite">Loading saved answers…</p>
+        <div class="row"><a class="btn ghost" href="#start">Back to the test</a></div>
+      </div>
+      <svg viewBox="0 0 200 200" role="img" aria-label="A ginger cat in a graduation cap and blazer"><use href="#cat"/></svg>
+    </div>
+  </header>
+
+  <section class="band plan">
+    <div class="wrap">
+      <h2>The 90-day plan from the video</h2>
+      <p class="intro">Positioning comes first, then about 50 test videos, then you keep only what works.</p>
+      <div class="track" aria-hidden="true"><i style="width:3.4%;background:var(--band)"></i><i style="width:63.3%;background:var(--acc)"></i><i style="width:33.3%;background:var(--seg3)"></i></div>
+      <div class="steps">
+        <div class="step"><h3><i style="background:var(--band)"></i>Positioning</h3><p class="d">Days 1–3</p><p>Answer the three questions: our goal, our ideal viewer and the four brand pillars. This test covers all of them.</p></div>
+        <div class="step"><h3><i style="background:var(--acc)"></i>Testing</h3><p class="d">Days 4–60</p><p>About 50 videos: 3 in week one, 5 in week two, then 7 a week for six weeks. Try many topics, formats and looks. Don’t worry about views yet. The only filter: does it give value to our ideal viewer?</p></div>
+        <div class="step"><h3><i style="background:var(--seg3)"></i>Double down</h3><p class="d">Days 61–90</p><p>Keep the formulas that pass four checks: good numbers, the right viewers, we like making them, we’re proud of how they look. Cut the rest.</p></div>
+      </div>
+      <p class="note">After about 6 months you should have 5–10 proven content formulas. When one stops working (people copy it, it gets old), go back to testing.</p>
+    </div>
+  </section>
+
+  <div id="gq"></div>
+
+  <footer class="band">
+    <div class="wrap"><span>Whiskers Academy brand test · team guide</span><a href="#start">Back to the test</a></div>
+  </footer>
+</div>
+
+<script>
+{
+const S = [
+  { id: "goal", t: "Our goal",
+    i: "First we decide what we want from being online. Every other choice follows from this.",
+    v: "Callaway’s question 1 is the objective. There are two games: mass reach (culturally famous) or targeted reach that sells efficiently (category famous). Category famous wins faster from zero and earns more per follower. Starting narrow and growing later is easy; the reverse is very hard.",
+    q: [
+      { id: "a1", k: "one", q: "What is the main goal of our online brand for the next 6 months?",
+        o: ["Sell the rest of the first edition (417 of 1,000 copies left)", "Build a loyal fan community before the expansions, NSFW version and plush toys", "Become the go-to cat card game for board and card game fans", "Get famous with cat lovers everywhere, not only gamers"],
+        w: "The core objective decides every content choice after it.",
+        u: "Write it at the top of the content plan. Every video idea must push this goal." },
+      { id: "a2", k: "one", q: "Which kind of famous do we want to be?",
+        o: ["Category famous: loved by card game fans and cat lovers. Smaller reach, more sales per follower", "Mainstream famous: funny videos for everyone. Huge reach, fewer buyers per view", "Category famous first, then grow into mainstream later"],
+        w: "These are the two games from the video. They need very different content strategies.",
+        u: "Category famous: focus on game nights, players and gameplay. Mainstream: broader cat and career humor. The video recommends the third option." },
+      { id: "a3", k: "one", q: "After 90 days, which number would make you happiest?",
+        o: ["Copies sold through social media", "New followers", "Newsletter sign-ups for expansion news", "Views", "Comments and messages from real players"],
+        w: "In the testing phase each content formula is judged by the one metric we care about: views, followers or sales.",
+        u: "This becomes the number we check every week." }
+    ] },
+  { id: "audience", t: "Our audience",
+    i: "Now we pick who we are talking to, and who is on camera.",
+    v: "Callaway’s question 2 is the target audience. Define one ideal viewer and use it as a filter: before every video ask “will this give value to our ideal viewer?” If not, skip it. Without this, content drifts towards empty views (he calls it viewer drift) and stops selling.",
+    q: [
+      { id: "b1", k: "one", q: "Who is our ideal viewer? Pick the main one.",
+        o: ["Friend groups who love party games like Exploding Kittens and Unstable Unicorns", "Cat owners and cat lovers", "Strategy card game fans who want something fresh", "Couples who play games at home", "Gift buyers looking for a fun present"],
+        w: "The ideal viewer becomes the avatar filter for every video idea.",
+        u: "Use it as a yes/no check before filming anything." },
+      { id: "b2", k: "one", q: "Which sentence sounds most like us?",
+        o: ["We help friend groups have louder, funnier game nights with a cat card game you learn in 1 minute", "We help cat lovers bring their cat obsession to the game table", "We help card game fans find a quick strategy game that never gets repetitive", "We show how two artists turn a passion project into a real game, step by step"],
+        w: "This is the video’s target authority statement: “I help X person with Y thing in Z way.”",
+        u: "Put it in every bio (TikTok, Instagram, YouTube) and use it as the brand’s one-liner." },
+      { id: "b3", k: "one", q: "Where should our first fans live?",
+        o: ["The Netherlands first (delivery in 1–2 days)", "The whole EU and the UK", "The US and Canada", "Everywhere that speaks English"],
+        w: "Not a question from the video, added for Whiskers Academy: the ideal viewer lives somewhere, and that sets language, posting times and shipping promises.",
+        u: "Post at good times for that time zone and mention delivery times in captions." },
+      { id: "b4", k: "one", q: "Who is the face of the brand?",
+        o: ["Me (BIG SIS) on camera", "Both creators together: “two humans trying to impress their cats”", "Our real cats, who inspired some of the characters", "The illustrated cat characters, no human faces"],
+        w: "A personal brand needs a face (or a cat) that viewers remember and connect with.",
+        u: "Decides who appears in videos and whose voice the captions use." },
+      { id: "b5", k: "one", q: "How do you feel about being on camera?",
+        o: ["Love it, show my face", "Voice only, no face", "Hands only: cards and drawing", "Not at all: cats and art only"],
+        w: "Some formats need a face, others only hands or art. This tells us what we can test.",
+        u: "Remove any format she won’t do from the test plan." }
+    ] },
+  { id: "pillars", t: "Brand pillars",
+    i: "These answers become the rules for what we post and what we skip.",
+    v: "Callaway’s question 3 is the four brand pillars: niche targeting, contrarian beliefs, associations and objects, and points of uniqueness. They work as guardrails. Winning is about subtracting, not adding: the tighter the rules, the easier it is for people (and the algorithm) to know who it’s for.",
+    q: [
+      { id: "c1", k: "one", q: "What is the centre of our bullseye: the one thing we talk about most?",
+        o: ["Funny moments from cat card game nights", "Behind the scenes of making an indie card game", "Cat humor about jobs and careers, like our characters", "Party games for friend groups in general"],
+        w: "Pillar 1, niche targeting. Picture a bullseye: the narrower the centre, the faster we own a lane. Example rings: cat card games, then party card games, then board games, then games, then fun in general.",
+        u: "Most videos come from the centre. Move one ring out only once we have proof (sales, fans)." },
+      { id: "c2", k: "multi", max: 3, q: "Which opinions could be our loud, different beliefs?",
+        o: ["Cute games can be ruthless: strategy and chaos belong together", "Short games beat long ones: 15–30 minutes is the perfect game night", "A little scheming and cheating at game night is healthy", "You don’t need a big publisher: two artists can make a game the world plays", "Games for grown-ups don’t have to be serious", "Fewer rules, more fun: you should learn a game in 1 minute"],
+        w: "Pillar 2, contrarian beliefs. Saying what others don’t is the easiest way to cut through a crowded category. Strong brands have 3 to 5 big beliefs they repeat again and again.",
+        u: "Start a ‘contrarian take vault’ note. Each pick becomes a series of videos." },
+      { id: "c3", k: "one", q: "How spicy can our humor be?",
+        o: ["Family-friendly, always", "Cheeky and sassy, like the character taglines", "Adult jokes are fine (the NSFW version is coming)", "Cheeky here, adult jokes on a separate account later"],
+        w: "A guardrail on how we talk, so the right people know they belong and the wrong ones scroll on.",
+        u: "Sets the caption style and which jokes make the cut." },
+      { id: "c4", k: "multi", max: 3, q: "If you could buy 3 words in people’s memory, which would you buy?",
+        o: ["Cats in blazers", "Top Cat", "Game night chaos", "Hand-drawn art", "Clever strategy", "Gossip and scheming", "Two humans and their cats", "Career humor"],
+        w: "Pillar 3, associations. Personal branding is association at scale: say and show the same words until people link them to you without thinking.",
+        u: "Use these words in hooks, captions, hashtags and on screen." },
+      { id: "c5", k: "one", q: "What should appear in almost every video?",
+        o: ["A tiny graduation cap or blazer, on us or on our cats", "The game box and cards on the table", "Our real cats", "The same ‘academy classroom’ corner with a chalkboard", "The same outfit or accessory on the creator"],
+        w: "Pillar 3, objects. People remember objects more easily than faces and names: Callaway’s hat, Hormozi’s beard, Casey Neistat’s taped sunglasses.",
+        u: "Get or make it once and use it in every video." },
+      { id: "c6", k: "one", q: "Which sign-off line could be ours?",
+        o: ["“Class dismissed!”", "“Paws up, class is in session”", "“Who’s Top Cat tonight?”", "“Study hard, cheat boldly”"],
+        w: "Words repeated in every video become part of what people remember.",
+        u: "End every video and caption with it." },
+      { id: "c7", k: "multi", max: 2, q: "Where can we be most different from others?",
+        o: ["Topic: talk about what nobody covers, like how video game artists make a card game", "Depth: go deeper than anyone, like game design, combos and card-by-card strategy", "Audience: talk to people nobody serves, like cat lovers who don’t play games yet", "Format: a new way to show it, like skits where the cat characters come alive", "Visuals: our own hand-drawn style and animation, because we’re pro artists"],
+        w: "Pillar 4, points of uniqueness. The video’s five ways to carve a new lane: topic, substance, audience, format and visuals. Most categories are crowded now, so we need at least one.",
+        u: "Plan the first test videos around these." },
+      { id: "c8", k: "multi", q: "Which brands should we study?",
+        o: ["Exploding Kittens", "Unstable Unicorns", "Doomlings", "Sushi Go!", "Uno", "Big cat accounts on TikTok and Instagram", "Board game reviewers and creators"],
+        w: "The video says to map 5 to 10 competitors across the five dimensions to find the white space nobody covers.",
+        u: "Make a table: each competitor’s topic, depth, audience, format and visuals. Then look for the empty spots." }
+    ] },
+  { id: "formulas", t: "Content formulas",
+    i: "A content formula is a topic plus a format plus a look. Pick what you would enjoy making.",
+    v: "The video’s content strategy: content formula = topic + format + visual layout. Aim for 3–4 topics, 1–3 formats and 1–3 looks, which gives 5–10 formulas. In the first 60 days, test widely across all of them.",
+    q: [
+      { id: "d1", k: "multi", max: 4, q: "Which topics do you want to talk about?",
+        o: ["Funny moments from real game nights", "Making the game: from sketches to finished cards", "Meet the characters: Police, Criminal, Lawyer, Artist, Doctor, Engineer", "Our real cats who inspired the characters", "How to play and smart combos", "Indie business life: printing, shipping, selling out", "Career-cat skits (“I don’t steal, I correct ownership errors”)"],
+        w: "Topic is the first part of every content formula.",
+        u: "These are the topic column of the testing plan." },
+      { id: "d2", k: "multi", max: 3, q: "Which formats would you enjoy making?",
+        o: ["Skits: we act out the cat characters", "Learn to play in 60 seconds", "Real people playing and reacting", "Storytime to camera", "Drawing time-lapse", "Lists, like “5 signs you’re the Criminal cat”", "Day in the life of indie game makers"],
+        w: "Format is the second part. Some are easier to make, some look more premium.",
+        u: "Combine each format with each topic to get the test videos." },
+      { id: "d3", k: "multi", max: 3, q: "How should our videos look?",
+        o: ["Top-down table shot: hands and cards", "Talking to camera in our studio", "Animated illustrations of the characters", "Cozy couch with our cats", "Creator in front of the game art (green screen)"],
+        w: "Visual layout is the third part. The video warns that content looks junky and generic without a premium signature style.",
+        u: "As professional artists, this is the brand’s strongest edge. Lean on it." },
+      { id: "d4", k: "multi", max: 3, q: "Where should we post first?",
+        o: ["TikTok", "Instagram Reels", "YouTube Shorts", "Long YouTube videos", "Pinterest", "Reddit and BoardGameGeek"],
+        w: "Guardrails include which platforms. Focus beats trying to be everywhere.",
+        u: "Post each short video on all the platforms she picks." },
+      { id: "d5", k: "one", q: "The video suggests about 50 videos in the first 60 days. What can we manage?",
+        o: ["The full plan: 3 in week one, 5 in week two, then 7 a week", "Half: 2, then 3, then 4 a week", "3 a week, steady", "1 or 2 a week"],
+        w: "Phase one is about volume: test many formulas fast without worrying about views yet.",
+        u: "Sets the posting calendar for the first two months." },
+      { id: "d6", k: "one", q: "Who films and edits?",
+        o: ["I do it myself", "My content helper (who sent you this test) films and edits", "I’m on camera, my helper films and edits", "Both creators share it", "We hire a freelancer"],
+        w: "The second big challenge in the video is the everyday work: hooks, scripts, editing and checking the numbers.",
+        u: "Shows where we need help, tools or training." }
+    ] },
+  { id: "judging", t: "Judging what works",
+    i: "Last part: how we decide what to keep after the testing phase.",
+    v: "After testing, keep the formulas that pass the triangle: is it working, do we like doing it, does it represent us well? Double down on winners and cut the rest. Formulas burn out over time, so go back to testing every so often.",
+    q: [
+      { id: "e1", k: "one", q: "A video gets great results, but you hate making it. What do we do?",
+        o: ["Keep it: results come first", "Drop it: we must enjoy what we make", "Change it until we like it"],
+        w: "The video’s triangle needs all three: working, fun to make and true to us. Otherwise a formula doesn’t last.",
+        u: "Tells us how to decide in month 3, when we cut formulas." },
+      { id: "e2", k: "multi", q: "What would you never want to post?",
+        o: ["Our faces", "Our home or real location", "Politics or controversial topics", "Trends that don’t fit the brand", "Making fun of other games"],
+        w: "Guardrails are about subtracting: knowing what’s off-limits keeps the brand clear.",
+        u: "Put these on a ‘never’ list in the content plan." }
+    ] }
+];
+const Q = S.flatMap(s => s.q);
+const TOTAL = Q.length;
+const KEY = "wa-brand-test-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let state = { a: {}, sent: 0 };
+let view = "";
+
+const hintOf = q => q.k === "multi" ? (q.max ? `Pick up to ${q.max}` : "Pick all that apply") : "Pick one";
+const ans = id => state.a[id] || (state.a[id] = { p: [], o: "" });
+const picks = q => (state.a[q.id]?.p || []).map(i => q.o[i]).filter(Boolean);
+const own = q => (state.a[q.id]?.o || "").trim();
+const done = q => picks(q).length > 0 || own(q) !== "";
+
+function qHTML(q, n) {
+  const a = state.a[q.id] || { p: [], o: "" };
+  const type = q.k === "multi" ? "checkbox" : "radio";
+  return `<fieldset class="q" id="q-${q.id}">
+    <legend><span class="n">Question ${n} of ${TOTAL}</span><span class="qt">${q.q}</span></legend>
+    <p class="hint" id="h-${q.id}">${hintOf(q)}</p>
+    <div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="${type}" name="${q.id}" id="${q.id}-${i}" value="${i}"${a.p.includes(i) ? " checked" : ""}><span class="mk"></span><span>${o}</span></label>`).join("")}</div>
+    <label class="own" for="${q.id}-own">BIG SIS own answer</label>
+    <textarea id="${q.id}-own" data-q="${q.id}" rows="2" placeholder="Write your own answer, or add to your pick">${esc(a.o)}</textarea>
+  </fieldset>`;
+}
+
+function renderTest() {
+  let n = 0;
+  $("qs").innerHTML = S.map(s => `<section class="band" id="${s.id}"><div class="wrap">
+    <h2>${s.t}</h2><p class="intro">${s.i}</p>
+    <div class="grid">${s.q.map(q => qHTML(q, ++n)).join("")}</div>
+  </div></section>`).join("");
+  progress();
+}
+
+function progress() {
+  const k = Q.filter(done).length;
+  $("pbar").style.width = (k / TOTAL * 100) + "%";
+  $("pwrap").setAttribute("aria-valuenow", k);
+  $("ptext").textContent = `${k} of ${TOTAL} answered`;
+  $("scount").textContent = k === TOTAL ? "You answered every question. Thank you!" : `You answered ${k} of ${TOTAL} questions. You can send now, or finish the rest first.`;
+}
+
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  progress();
+}
+
+function summary() {
+  const out = ["Whiskers Academy brand test: BIG SIS answers", new Date().toLocaleString(), ""];
+  let n = 0;
+  S.forEach(s => {
+    out.push("== " + s.t + " ==");
+    s.q.forEach(q => {
+      n++;
+      out.push(`${n}. ${q.q}`);
+      picks(q).forEach(p => out.push("   - " + p));
+      if (own(q)) out.push("   BIG SIS own answer: " + own(q));
+      if (!done(q)) out.push("   (no answer)");
+    });
+    out.push("");
+  });
+  return out.join("\n");
+}
+
+let dbRef = null;
+async function getDb() {
+  if (dbRef) return dbRef;
+  const u = window.claude?.use ? Promise.resolve(window.claude.use("db")).catch(() => null) : Promise.resolve(null);
+  const r = await Promise.race([u, new Promise(res => setTimeout(() => res(null), 10000))]);
+  if (r) dbRef = r;
+  return r;
+}
+
+$("qs").addEventListener("change", e => {
+  const t = e.target;
+  if (t.tagName !== "INPUT") return;
+  const q = Q.find(x => x.id === t.name);
+  if (!q) return;
+  const boxes = [...document.querySelectorAll(`input[name="${q.id}"]`)];
+  const h = $("h-" + q.id);
+  if (q.k === "multi" && q.max && t.checked && boxes.filter(b => b.checked).length > q.max) {
+    t.checked = false;
+    h.textContent = `Up to ${q.max}. Untick one first.`;
+    h.classList.add("warn");
+    return;
+  }
+  h.textContent = hintOf(q);
+  h.classList.remove("warn");
+  ans(q.id).p = boxes.filter(b => b.checked).map(b => +b.value);
+  store();
+});
+
+$("qs").addEventListener("input", e => {
+  const t = e.target;
+  if (t.tagName !== "TEXTAREA" || !t.dataset.q) return;
+  ans(t.dataset.q).o = t.value;
+  store();
+});
+
+$("sendbtn").addEventListener("click", async () => {
+  const b = $("sendbtn"), st = $("sstat");
+  b.disabled = true;
+  st.textContent = "Saving your answers…";
+  const ts = Date.now();
+  const data = {
+    ts, when: new Date(ts).toLocaleString(),
+    answers: Object.fromEntries(Q.map(q => [q.id, { question: q.q, picks: picks(q), own: own(q) }])),
+    text: summary()
+  };
+  let ok = false;
+  try {
+    const db = await getDb();
+    if (db) { await db.doc("responses/r" + ts).set(data); ok = true; }
+  } catch (e) { ok = false; }
+  b.disabled = false;
+  state.sent = 1;
+  store();
+  st.textContent = ok
+    ? "Saved. Thank you, Big Sis! You can still change answers and send again."
+    : "Your answers couldn’t be saved on this page. Tap Copy answers and paste them into a message to the person who sent you this test.";
+});
+
+$("copybtn").addEventListener("click", async () => {
+  const t = summary(), st = $("sstat"), box = $("cbox");
+  try {
+    await navigator.clipboard.writeText(t);
+    st.textContent = "Copied. Paste it into a message to the person who sent you this test.";
+  } catch (e) {
+    box.hidden = false;
+    box.value = t;
+    box.focus();
+    box.select();
+    st.textContent = "Copy the text in the box below.";
+  }
+});
+
+let latest = null, count = 0, gState = "idle", gTimer = 0, unsub = null;
+const setG = t => { $("gstat").textContent = t; };
+
+function renderGuide() {
+  if (gState === "ok") setG(latest ? `Latest answers sent ${latest.when || ""}${count > 1 ? ` · sent ${count} times in total` : ""}` : "No answers saved yet. They appear here as soon as Big Sis presses Send.");
+  let n = 0;
+  $("gq").innerHTML = S.map(s => `<section class="band"><div class="wrap">
+    <h2>${s.t}</h2><p class="intro">From the video: ${s.v}</p>
+    <div class="grid">${s.q.map(q => {
+      n++;
+      const r = latest?.answers?.[q.id];
+      const ps = Array.isArray(r?.picks) ? r.picks : [];
+      const ow = typeof r?.own === "string" ? r.own : "";
+      const a = ps.length || ow
+        ? `<b>Big Sis picked</b>${ps.map(p => `<span class="chip">${esc(p)}</span>`).join("")}${ow ? `<q>BIG SIS own answer: ${esc(ow)}</q>` : ""}`
+        : `<p class="none">Not answered yet</p>`;
+      return `<article class="gq"><h3>${n}. ${q.q}</h3><div class="ans">${a}</div>
+        <dl><dt>Why it matters</dt><dd>${q.w}</dd><dt>What to do with it</dt><dd>${q.u}</dd></dl></article>`;
+    }).join("")}</div></div></section>`).join("");
+}
+
+async function startGuide() {
+  if (unsub || gState === "loading") return;
+  gState = "loading";
+  setG("Loading saved answers…");
+  clearTimeout(gTimer);
+  gTimer = setTimeout(() => { if (gState === "loading") { gState = "fail"; setG("Saved answers didn’t load. Open this page again later."); } }, 10000);
+  const db = await getDb();
+  if (!db) {
+    clearTimeout(gTimer);
+    gState = "fail";
+    setG("Saved answers can’t be read here. If Big Sis copied her answers into a message, paste them to Claude.");
+    return;
+  }
+  const fail = () => { clearTimeout(gTimer); gState = "fail"; unsub = null; setG("Saved answers didn’t load. Open this page again later."); };
+  try {
+    unsub = db.collection("responses").onSnapshot(snap => {
+      clearTimeout(gTimer);
+      gState = "ok";
+      const rows = snap.docs.map(d => d.data()).sort((x, y) => (y.ts || 0) - (x.ts || 0));
+      latest = rows[0] || null;
+      count = rows.length;
+      renderGuide();
+    }, fail) || true;
+  } catch (e) { fail(); }
+}
+
+function route() {
+  const g = location.hash === "#guide";
+  const next = g ? "guide" : "test";
+  $("test").hidden = g;
+  $("guide").hidden = !g;
+  if (next !== view) {
+    if (view) window.scrollTo(0, 0);
+    view = next;
+    if (g) { renderGuide(); startGuide(); }
+  }
+}
+
+function start(d) {
+  let s = d && d.a ? d : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; } }
+  if (s && s.a && typeof s.a === "object") {
+    state = { a: {}, sent: s.sent ? 1 : 0 };
+    for (const q of Q) {
+      const a = s.a[q.id];
+      if (a) state.a[q.id] = {
+        p: Array.isArray(a.p) ? a.p.filter(i => Number.isInteger(i) && i >= 0 && i < q.o.length) : [],
+        o: typeof a.o === "string" ? a.o : ""
+      };
+    }
+  }
+  renderTest();
+  route();
+}
+
+addEventListener("hashchange", route);
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
